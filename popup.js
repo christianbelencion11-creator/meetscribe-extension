@@ -3,8 +3,11 @@
 
   const savedListEl = document.getElementById('saved-list');
   const savedCountEl = document.getElementById('saved-count');
+  const searchInputEl = document.getElementById('saved-search');
   const toggleBtn = document.getElementById('btn-toggle-panel');
   const resetBtn = document.getElementById('btn-reset-pos');
+
+  let allRecords = [];
 
   async function sendToActiveMeetTab(message) {
     try {
@@ -18,19 +21,27 @@
     }
   }
 
+  function flashButtonLabel(btn, tempText, originalHtml) {
+    btn.textContent = tempText;
+    setTimeout(() => {
+      btn.innerHTML = originalHtml;
+    }, 1500);
+  }
+
+  const toggleOriginalHtml = toggleBtn.innerHTML;
+  const resetOriginalHtml = resetBtn.innerHTML;
+
   toggleBtn.addEventListener('click', async () => {
     const res = await sendToActiveMeetTab({ type: 'MEETSCRIBE_TOGGLE_PANEL' });
     if (!res) {
-      toggleBtn.textContent = 'Open a Meet tab first';
-      setTimeout(() => (toggleBtn.textContent = 'Show / Hide Panel'), 1500);
+      flashButtonLabel(toggleBtn, 'Open a Meet tab first', toggleOriginalHtml);
     }
   });
 
   resetBtn.addEventListener('click', async () => {
     const res = await sendToActiveMeetTab({ type: 'MEETSCRIBE_RESET_POS' });
     if (!res) {
-      resetBtn.textContent = 'Open a Meet tab first';
-      setTimeout(() => (resetBtn.textContent = 'Reset Position'), 1500);
+      flashButtonLabel(resetBtn, 'Open a Meet tab first', resetOriginalHtml);
     }
   });
 
@@ -88,34 +99,41 @@
       .replace(/"/g, '&quot;');
   }
 
-  async function renderSavedTranscripts() {
-    const all = await chrome.storage.local.get(null);
-    const records = Object.entries(all)
-      .filter(
-        ([key, val]) =>
-          (key.startsWith('meetscribe_transcript_') || key.startsWith('meetrecite_transcript_')) &&
-          val &&
-          Array.isArray(val.entries)
-      )
-      .map(([key, val]) => ({ key, ...val }))
-      .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  function renderList() {
+    const q = (searchInputEl.value || '').trim().toLowerCase();
+    const filtered = q
+      ? allRecords.filter(
+          (rec) =>
+            rec.meetingCode.toLowerCase().includes(q) ||
+            rec.entries.some(
+              (e) =>
+                e.text.toLowerCase().includes(q) ||
+                e.speaker.toLowerCase().includes(q)
+            )
+        )
+      : allRecords;
 
-    savedCountEl.textContent = String(records.length);
+    savedCountEl.textContent = String(allRecords.length);
 
-    if (records.length === 0) {
-      savedListEl.innerHTML = '<div class="empty">No saved meeting transcripts yet.</div>';
+    if (filtered.length === 0) {
+      savedListEl.innerHTML = `<div class="empty">${
+        q ? 'No matching saved meetings.' : 'No saved meeting transcripts yet.'
+      }</div>`;
       return;
     }
 
-    savedListEl.innerHTML = records
+    savedListEl.innerHTML = filtered
       .map((rec) => {
         const when = rec.updatedAt ? new Date(rec.updatedAt).toLocaleString() : 'Unknown';
+        const last = rec.entries[rec.entries.length - 1];
+        const preview = last ? `${last.speaker}: ${last.text}` : 'Empty transcript';
         return `
           <div class="card" data-key="${escapeHtml(rec.key)}">
             <div class="card-top">
               <span class="code">${escapeHtml(rec.meetingCode)}</span>
               <span class="meta">${rec.entries.length} lines &bull; ${escapeHtml(when)}</span>
             </div>
+            <div class="preview" title="${escapeHtml(preview)}">${escapeHtml(preview)}</div>
             <div class="card-actions">
               <button class="mini" data-action="copy" data-key="${escapeHtml(rec.key)}">Copy All</button>
               <button class="mini" data-action="txt" data-key="${escapeHtml(rec.key)}">.txt</button>
@@ -126,27 +144,44 @@
         `;
       })
       .join('');
-
-    savedListEl.onclick = async (e) => {
-      const btn = e.target.closest('button[data-action]');
-      if (!btn) return;
-      const action = btn.dataset.action;
-      const key = btn.dataset.key;
-      const rec = records.find((r) => r.key === key);
-      if (!rec) return;
-
-      if (action === 'copy') {
-        await navigator.clipboard.writeText(formatTranscript(rec, 'txt'));
-        btn.textContent = 'Copied!';
-        setTimeout(() => (btn.textContent = 'Copy All'), 1200);
-      } else if (action === 'txt' || action === 'md') {
-        downloadRecord(rec, action);
-      } else if (action === 'delete') {
-        await chrome.storage.local.remove(key);
-        renderSavedTranscripts();
-      }
-    };
   }
 
-  renderSavedTranscripts();
+  async function loadSavedTranscripts() {
+    const all = await chrome.storage.local.get(null);
+    allRecords = Object.entries(all)
+      .filter(
+        ([key, val]) =>
+          (key.startsWith('meetscribe_transcript_') || key.startsWith('meetrecite_transcript_')) &&
+          val &&
+          Array.isArray(val.entries)
+      )
+      .map(([key, val]) => ({ key, ...val }))
+      .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+    renderList();
+  }
+
+  savedListEl.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    const key = btn.dataset.key;
+    const rec = allRecords.find((r) => r.key === key);
+    if (!rec) return;
+
+    if (action === 'copy') {
+      await navigator.clipboard.writeText(formatTranscript(rec, 'txt'));
+      btn.textContent = 'Copied!';
+      setTimeout(() => (btn.textContent = 'Copy All'), 1200);
+    } else if (action === 'txt' || action === 'md') {
+      downloadRecord(rec, action);
+    } else if (action === 'delete') {
+      await chrome.storage.local.remove(key);
+      loadSavedTranscripts();
+    }
+  });
+
+  searchInputEl.addEventListener('input', renderList);
+
+  loadSavedTranscripts();
 })();

@@ -19,6 +19,27 @@
     panelCollapsed: false
   };
 
+  const SPEAKER_PALETTE = [
+    { bg: 'rgba(59, 130, 246, 0.18)', fg: '#93c5fd', border: 'rgba(59, 130, 246, 0.35)' },
+    { bg: 'rgba(16, 185, 129, 0.18)', fg: '#6ee7b7', border: 'rgba(16, 185, 129, 0.35)' },
+    { bg: 'rgba(168, 85, 247, 0.18)', fg: '#d8b4fe', border: 'rgba(168, 85, 247, 0.35)' },
+    { bg: 'rgba(245, 158, 11, 0.18)', fg: '#fcd34d', border: 'rgba(245, 158, 11, 0.35)' },
+    { bg: 'rgba(236, 72, 153, 0.18)', fg: '#f9a8d4', border: 'rgba(236, 72, 153, 0.35)' },
+    { bg: 'rgba(6, 182, 212, 0.18)', fg: '#67e8f9', border: 'rgba(6, 182, 212, 0.35)' }
+  ];
+
+  const ICONS = {
+    logo: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h12"/><path d="M4 17h8"/><circle cx="18" cy="16" r="2.5" fill="currentColor" stroke="none"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    sparkles: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 19l.9 2.1L8 22l-2.1.9L5 25l-.9-2.1L2 22l2.1-.9L5 19z" transform="translate(13 -13) scale(0.55)"/></svg>',
+    search: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    chevronDown: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+    chevronUp: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>',
+    download: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>'
+  };
+
   const UI_CHROME_STRINGS = new Set([
     'arrow_downward',
     'keyboard_arrow_down',
@@ -33,7 +54,7 @@
 
   const state = {
     meetingCode: getMeetingCode(),
-    entries: [], // { id, speaker, text, timestamp, createdAt, updatedAt }
+    entries: [],
     settings: { ...DEFAULT_SETTINGS },
     searchQuery: '',
     ccActive: false,
@@ -50,14 +71,16 @@
   let observedRegion = null;
   let renderScheduled = false;
 
-  // DOM references
   let rootEl = null;
   let listEl = null;
   let statusBadgeEl = null;
   let countEl = null;
   let toastEl = null;
   let settingsDrawerEl = null;
+  let settingsBtnEl = null;
   let searchInputEl = null;
+  let searchClearBtnEl = null;
+  let jumpLatestBtnEl = null;
 
   function getMeetingCode() {
     const match = window.location.pathname.match(/\/([a-z]{3}-[a-z]{4}-[a-z]{3})/i);
@@ -88,7 +111,22 @@
     return UI_CHROME_STRINGS.has(lower);
   }
 
-  // Load settings and saved transcript for this meeting (supports legacy keys)
+  function getSpeakerStyle(name) {
+    let hash = 0;
+    const str = name || 'Speaker';
+    for (let i = 0; i < str.length; i++) {
+      hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+    }
+    return SPEAKER_PALETTE[hash % SPEAKER_PALETTE.length];
+  }
+
+  function getInitials(name) {
+    const parts = cleanText(name).split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return 'S';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
   async function loadPersistedState() {
     try {
       const key = storageKeyForMeeting(state.meetingCode);
@@ -155,7 +193,6 @@
     }
   }
 
-  // Locate Google Meet's Live Captions DOM region
   function findCaptionsRegion() {
     const candidates = [
       ...document.querySelectorAll('div[role="region"][aria-label*="caption" i]'),
@@ -211,7 +248,6 @@
     return false;
   }
 
-  // Extract speaker and spoken text from a caption turn DOM block
   function extractTurnFromBlock(blockEl) {
     if (!blockEl || (rootEl && rootEl.contains(blockEl))) return null;
     if (blockEl.tagName === 'BUTTON' || blockEl.getAttribute('role') === 'button') return null;
@@ -234,7 +270,6 @@
       text = cleanText(parts.join(' '));
     }
 
-    // Structural fallback if Meet's obfuscated class names change
     if (!text) {
       const clone = blockEl.cloneNode(true);
       clone.querySelectorAll('button, [role="button"], i, svg, .google-material-icons').forEach((n) => n.remove());
@@ -291,7 +326,6 @@
       return known.filter((el) => !rootEl || !rootEl.contains(el));
     }
 
-    // Structural fallback: each speaker turn typically has 1 avatar <img>
     const imgs = Array.from(regionEl.querySelectorAll('img')).filter(
       (img) => !rootEl || !rootEl.contains(img)
     );
@@ -431,7 +465,6 @@
     if (changed) updateStatusBadge();
   }
 
-  // Clipboard helpers
   async function copyTextToClipboard(text, label = 'Copied!') {
     if (!text) {
       showToast('No transcript captured yet', true);
@@ -569,7 +602,6 @@
     showToast('Transcript cleared');
   }
 
-  // UI Construction
   function showToast(msg, isWarn = false) {
     if (!toastEl) return;
     toastEl.textContent = msg;
@@ -585,13 +617,20 @@
     if (!statusBadgeEl) return;
     if (state.captionsContainerFound || state.ccActive) {
       statusBadgeEl.className = 'ms-status ms-status-on';
-      statusBadgeEl.innerHTML = '<span class="ms-dot"></span> CC: ON';
+      statusBadgeEl.innerHTML = '<span class="ms-dot"></span> LIVE';
       statusBadgeEl.title = 'Live captions active — capturing silently';
     } else {
       statusBadgeEl.className = 'ms-status ms-status-off';
       statusBadgeEl.innerHTML = '<span class="ms-dot"></span> Enable CC';
       statusBadgeEl.title = 'Click to turn on Google Meet Live Captions';
     }
+  }
+
+  function updateJumpButtonVisibility() {
+    if (!jumpLatestBtnEl || !listEl) return;
+    const hasOverflow = listEl.scrollHeight - listEl.clientHeight > 60;
+    const show = state.userScrolledUp && hasOverflow && state.entries.length > 0;
+    jumpLatestBtnEl.classList.toggle('ms-jump-visible', show);
   }
 
   function scheduleRender() {
@@ -615,6 +654,10 @@
     if (!listEl || !countEl) return;
 
     const query = state.searchQuery.trim().toLowerCase();
+    if (searchClearBtnEl) {
+      searchClearBtnEl.style.display = state.searchQuery ? 'inline-flex' : 'none';
+    }
+
     const filtered = query
       ? state.entries.filter(
           (e) =>
@@ -623,27 +666,29 @@
         )
       : state.entries;
 
-    countEl.textContent = `${state.entries.length} line${state.entries.length === 1 ? '' : 's'}`;
+    countEl.textContent = `${state.entries.length} ${state.entries.length === 1 ? 'entry' : 'entries'}`;
 
     if (filtered.length === 0) {
       listEl.innerHTML = `
         <div class="ms-empty">
+          <div class="ms-empty-icon">${query ? ICONS.search : ICONS.logo}</div>
           <div class="ms-empty-title">${
             query
-              ? 'No matching lines found'
+              ? 'No matching captions'
               : state.ccActive
               ? 'Listening silently...'
-              : 'Captions (CC) are OFF'
+              : 'Captions (CC) are off'
           }</div>
           <div class="ms-empty-sub">${
             query
-              ? 'Try another search keyword or speaker name.'
+              ? 'Try a different keyword or speaker name.'
               : state.ccActive
-              ? 'Spoken captions will appear and auto-save here automatically — no speaker or mic needed.'
-              : 'Click "Enable CC" above (or press C in Meet) to start capturing the live transcript.'
+              ? 'Spoken captions will stream and auto-save here automatically — no mic or speaker needed.'
+              : 'Click <b>Enable CC</b> above (or press <code>C</code> in Meet) to start capturing.'
           }</div>
         </div>
       `;
+      updateJumpButtonVisibility();
       return;
     }
 
@@ -654,14 +699,17 @@
     const html = visible
       .map((entry, idx) => {
         const isLatest = idx === visible.length - 1 && !query;
+        const palette = getSpeakerStyle(entry.speaker);
+        const initials = getInitials(entry.speaker);
         return `
-          <div class="ms-item ${isLatest ? 'ms-item-latest' : ''}" data-id="${escapeHtml(entry.id)}" title="Click to copy this line">
+          <div class="ms-item ${isLatest ? 'ms-item-latest' : ''}" data-id="${escapeHtml(entry.id)}" title="Click to copy line">
             <div class="ms-item-meta">
-              <span class="ms-speaker">${escapeHtml(entry.speaker)}</span>
+              <span class="ms-avatar" style="background:${palette.bg};color:${palette.fg};border-color:${palette.border}">${escapeHtml(initials)}</span>
+              <span class="ms-speaker" style="color:${palette.fg}">${escapeHtml(entry.speaker)}</span>
               <span class="ms-time">${escapeHtml(entry.timestamp)}</span>
               <div class="ms-item-actions">
-                <button class="ms-mini-btn ms-mini-copy" data-action="copy" data-id="${escapeHtml(entry.id)}" title="Copy text">Copy</button>
-                <button class="ms-mini-btn ms-mini-ai" data-action="prompt" data-id="${escapeHtml(entry.id)}" title="Copy with AI prompt">AI</button>
+                <button class="ms-mini-btn" data-action="copy" data-id="${escapeHtml(entry.id)}" title="Copy text">${ICONS.copy}<span>Copy</span></button>
+                <button class="ms-mini-btn ms-mini-ai" data-action="prompt" data-id="${escapeHtml(entry.id)}" title="Copy with AI prompt">${ICONS.sparkles}<span>AI</span></button>
               </div>
             </div>
             <div class="ms-text">${escapeHtml(entry.text)}</div>
@@ -674,7 +722,9 @@
 
     if (state.settings.autoScroll && (wasNearBottom || !state.userScrolledUp)) {
       listEl.scrollTop = listEl.scrollHeight;
+      state.userScrolledUp = false;
     }
+    updateJumpButtonVisibility();
   }
 
   function createUI() {
@@ -696,31 +746,40 @@
     rootEl.innerHTML = `
       <div class="ms-header" id="ms-drag-handle">
         <div class="ms-brand">
-          <span class="ms-logo">MS</span>
-          <span class="ms-title">MeetScribe</span>
+          <span class="ms-logo">${ICONS.logo}</span>
+          <div class="ms-brand-text">
+            <span class="ms-title">MeetScribe</span>
+            <span class="ms-room">${escapeHtml(state.meetingCode)}</span>
+          </div>
         </div>
         <div class="ms-header-right">
           <button class="ms-status ms-status-off" id="ms-status-btn" title="Toggle Google Meet Captions">
             <span class="ms-dot"></span> Enable CC
           </button>
-          <button class="ms-icon-btn" id="ms-settings-btn" title="Prompt Presets &amp; Settings">&#9881;</button>
+          <button class="ms-icon-btn" id="ms-settings-btn" title="Prompt Presets &amp; Settings">${ICONS.gear}</button>
           <button class="ms-icon-btn" id="ms-collapse-btn" title="Minimize / Expand">${
-            state.settings.panelCollapsed ? '+' : '&minus;'
+            state.settings.panelCollapsed ? ICONS.chevronUp : ICONS.chevronDown
           }</button>
         </div>
       </div>
 
       <div class="ms-body">
         <div class="ms-quickbar">
-          <button class="ms-qbtn ms-qbtn-primary" id="ms-copy-last" title="Shortcut: Alt + Shift + C">Copy Last</button>
-          <button class="ms-qbtn" id="ms-copy-3" title="Copy last 3 lines with speakers">Last 3</button>
-          <button class="ms-qbtn ms-qbtn-ai" id="ms-copy-prompt" title="Shortcut: Alt + Shift + G">Copy + Prompt</button>
+          <button class="ms-qbtn ms-qbtn-primary" id="ms-copy-last" title="Shortcut: Alt + Shift + C">
+            ${ICONS.copy}<span>Copy Last</span>
+          </button>
+          <button class="ms-qbtn" id="ms-copy-3" title="Copy last 3 turns with speakers">
+            <span>Last 3</span>
+          </button>
+          <button class="ms-qbtn ms-qbtn-ai" id="ms-copy-prompt" title="Shortcut: Alt + Shift + G">
+            ${ICONS.sparkles}<span>Copy + Prompt</span>
+          </button>
         </div>
 
         <div class="ms-settings" id="ms-settings-drawer" style="display:none;">
-          <div class="ms-settings-row" style="margin-top:0; margin-bottom:6px;">
+          <div class="ms-settings-row" style="margin-top:0; margin-bottom:8px;">
             <label class="ms-label-inline">
-              Preset:
+              Preset
               <select id="ms-preset-select" class="ms-select">
                 <option value="summarize">Summarize</option>
                 <option value="actions">Action Items</option>
@@ -730,7 +789,7 @@
               </select>
             </label>
             <label class="ms-label-inline">
-              Lines:
+              Context
               <select id="ms-prompt-lines" class="ms-select">
                 <option value="1">Last 1</option>
                 <option value="2">Last 2</option>
@@ -740,29 +799,38 @@
               </select>
             </label>
           </div>
-          <label class="ms-label">Prompt Template (use <code>{text}</code>):</label>
+          <label class="ms-label">Prompt Template (uses <code>{text}</code>)</label>
           <textarea class="ms-textarea" id="ms-prompt-input" rows="3"></textarea>
           <div class="ms-settings-row">
-            <label class="ms-label-inline">
+            <label class="ms-label-inline ms-check-label">
               <input type="checkbox" id="ms-autoscroll-chk" /> Auto-scroll
             </label>
-            <span class="ms-shortcut-hint"><b>Alt+Shift+C</b> Copy &bull; <b>Alt+Shift+G</b> Prompt</span>
+            <span class="ms-shortcut-hint"><kbd>Alt+Shift+C</kbd> &bull; <kbd>Alt+Shift+G</kbd></span>
           </div>
         </div>
 
         <div class="ms-search-row">
-          <input type="text" class="ms-search" id="ms-search-input" placeholder="Search speaker or transcript..." />
+          <div class="ms-search-box">
+            <span class="ms-search-icon">${ICONS.search}</span>
+            <input type="text" class="ms-search" id="ms-search-input" placeholder="Search speaker or transcript..." />
+            <button class="ms-search-clear" id="ms-search-clear" title="Clear search" style="display:none;">&times;</button>
+          </div>
         </div>
 
-        <div class="ms-list" id="ms-list"></div>
+        <div class="ms-list-wrap">
+          <div class="ms-list" id="ms-list"></div>
+          <button class="ms-jump-btn" id="ms-jump-btn" title="Jump to latest caption">
+            ${ICONS.chevronDown}<span>Latest</span>
+          </button>
+        </div>
 
         <div class="ms-footer">
-          <span class="ms-count" id="ms-count">0 lines</span>
+          <span class="ms-count" id="ms-count">0 entries</span>
           <div class="ms-footer-actions">
             <button class="ms-fbtn" id="ms-copy-all" title="Copy entire transcript">Copy All</button>
-            <button class="ms-fbtn" id="ms-save-txt" title="Download as plain text (.txt)">.txt</button>
-            <button class="ms-fbtn" id="ms-save-md" title="Download as Markdown (.md)">.md</button>
-            <button class="ms-fbtn ms-fbtn-danger" id="ms-clear" title="Clear current meeting transcript">Clear</button>
+            <button class="ms-fbtn" id="ms-save-txt" title="Export as plain text (.txt)">${ICONS.download}<span>.txt</span></button>
+            <button class="ms-fbtn" id="ms-save-md" title="Export as Markdown (.md)">${ICONS.download}<span>.md</span></button>
+            <button class="ms-fbtn ms-fbtn-danger" id="ms-clear" title="Clear transcript">${ICONS.trash}</button>
           </div>
         </div>
       </div>
@@ -777,7 +845,10 @@
     countEl = rootEl.querySelector('#ms-count');
     toastEl = rootEl.querySelector('#ms-toast');
     settingsDrawerEl = rootEl.querySelector('#ms-settings-drawer');
+    settingsBtnEl = rootEl.querySelector('#ms-settings-btn');
     searchInputEl = rootEl.querySelector('#ms-search-input');
+    searchClearBtnEl = rootEl.querySelector('#ms-search-clear');
+    jumpLatestBtnEl = rootEl.querySelector('#ms-jump-btn');
 
     const presetSelect = rootEl.querySelector('#ms-preset-select');
     const promptInput = rootEl.querySelector('#ms-prompt-input');
@@ -824,10 +895,11 @@
       toggleMeetCaptions();
     });
 
-    rootEl.querySelector('#ms-settings-btn').addEventListener('click', (e) => {
+    settingsBtnEl.addEventListener('click', (e) => {
       e.stopPropagation();
       state.showSettings = !state.showSettings;
       settingsDrawerEl.style.display = state.showSettings ? 'block' : 'none';
+      settingsBtnEl.classList.toggle('ms-icon-btn-active', state.showSettings);
     });
 
     const collapseBtn = rootEl.querySelector('#ms-collapse-btn');
@@ -835,7 +907,7 @@
       e.stopPropagation();
       state.settings.panelCollapsed = !state.settings.panelCollapsed;
       rootEl.classList.toggle('ms-collapsed', state.settings.panelCollapsed);
-      collapseBtn.innerHTML = state.settings.panelCollapsed ? '+' : '&minus;';
+      collapseBtn.innerHTML = state.settings.panelCollapsed ? ICONS.chevronUp : ICONS.chevronDown;
       saveSettings();
     });
 
@@ -858,7 +930,19 @@
       render();
     });
 
-    // Prevent Google Meet global hotkeys (e.g., 'c' or 'm') while typing inside panel controls
+    searchClearBtnEl.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInputEl.value = '';
+      render();
+      searchInputEl.focus();
+    });
+
+    jumpLatestBtnEl.addEventListener('click', () => {
+      state.userScrolledUp = false;
+      listEl.scrollTo({ top: listEl.scrollHeight, behavior: 'smooth' });
+      updateJumpButtonVisibility();
+    });
+
     rootEl.addEventListener('keydown', (e) => {
       if (
         e.target.tagName === 'INPUT' ||
@@ -873,6 +957,7 @@
       const nearBottom =
         listEl.scrollHeight - listEl.scrollTop - listEl.clientHeight < 40;
       state.userScrolledUp = !nearBottom;
+      updateJumpButtonVisibility();
     });
 
     listEl.addEventListener('click', (e) => {

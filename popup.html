@@ -10,25 +10,50 @@
   <div class="wrap">
     <header class="hdr">
       <div class="brand">
-        <span class="logo">MS</span>
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h16"/>
+            <path d="M4 12h12"/>
+            <path d="M4 17h8"/>
+            <circle cx="18" cy="16" r="2.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
         <div>
-          <h1>MeetScribe</h1>
+          <div class="title-row">
+            <h1>MeetScribe</h1>
+            <span class="ver-pill">v1.1</span>
+          </div>
           <p class="sub">Silent Google Meet Transcript &amp; Quick Copy</p>
         </div>
       </div>
     </header>
 
     <section class="controls" id="meet-controls">
-      <button class="btn btn-primary" id="btn-toggle-panel">Show / Hide Panel</button>
-      <button class="btn" id="btn-reset-pos">Reset Position</button>
+      <button class="btn btn-primary" id="btn-toggle-panel">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <path d="M9 3v18"/>
+        </svg>
+        <span>Show / Hide Panel</span>
+      </button>
+      <button class="btn" id="btn-reset-pos">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+        <span>Reset Position</span>
+      </button>
     </section>
 
     <section class="tips">
-      <strong>Quick Tips:</strong>
+      <div class="tips-head">
+        <span>Quick Guide</span>
+        <span class="tips-tag">No mic needed</span>
+      </div>
       <ul>
-        <li>Turn on <b>Captions (CC)</b> in Google Meet (or press <code>C</code>).</li>
-        <li>Works silently even with earphones or a muted tab.</li>
-        <li>Shortcuts: <code>Alt+Shift+C</code> (Copy Last) &bull; <code>Alt+Shift+G</code> (Copy + Prompt).</li>
+        <li>Turn on <b>Captions (CC)</b> in Google Meet (or press <kbd>C</kbd>).</li>
+        <li>Works silently with earphones or a muted browser tab.</li>
+        <li>Shortcuts: <kbd>Alt+Shift+C</kbd> Copy Last &bull; <kbd>Alt+Shift+G</kbd> AI Prompt.</li>
       </ul>
     </section>
 
@@ -36,6 +61,13 @@
       <div class="section-head">
         <h2>Saved Meetings</h2>
         <span id="saved-count" class="badge">0</span>
+      </div>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" id="saved-search" class="search-input" placeholder="Filter by meeting code or text..." />
       </div>
       <div id="saved-list" class="saved-list"></div>
     </section>
