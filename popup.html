@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeetScribe</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hdr">
+      <div class="brand">
+        <span class="logo">MS</span>
+        <div>
+          <h1>MeetScribe</h1>
+          <p class="sub">Silent Google Meet Transcript &amp; Quick Copy</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls" id="meet-controls">
+      <button class="btn btn-primary" id="btn-toggle-panel">Show / Hide Panel</button>
+      <button class="btn" id="btn-reset-pos">Reset Position</button>
+    </section>
+
+    <section class="tips">
+      <strong>Quick Tips:</strong>
+      <ul>
+        <li>Turn on <b>Captions (CC)</b> in Google Meet (or press <code>C</code>).</li>
+        <li>Works silently even with earphones or a muted tab.</li>
+        <li>Shortcuts: <code>Alt+Shift+C</code> (Copy Last) &bull; <code>Alt+Shift+G</code> (Copy + Prompt).</li>
+      </ul>
+    </section>
+
+    <section class="saved-section">
+      <div class="section-head">
+        <h2>Saved Meetings</h2>
+        <span id="saved-count" class="badge">0</span>
+      </div>
+      <div id="saved-list" class="saved-list"></div>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
